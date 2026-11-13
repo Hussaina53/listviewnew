@@ -35,9 +35,9 @@
     padding:30px;
 }
 
-.footer-head{
+/* .footer-head{
     padding-left: 10%;
-}
+} */
 
 .data-save-modal-msg{
     color: #fff;
@@ -119,7 +119,6 @@ a.page-link.active,#pagination .old-pag nav ul li.active{
 .old-pag{
     justify-items: center;
 }
-
 
 .header-container{
     /* min-height:500px; */
@@ -238,5 +237,9 @@ a.page-link.active,#pagination .old-pag nav ul li.active{
     }
     .header-container{
         display: block;
+        justify-items: center;
+    }
+    .header-h2 .row .col-6 h2 {
+        font-size: 35px;
     }
 }
