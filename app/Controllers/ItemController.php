@@ -22,7 +22,9 @@ class ItemController extends BaseController
     public function itemSearch(){
         $data=array();
         $postData=$this->request->getPost();
+        // print_r("hii");exit;
         $data['itemList']=$this->itemModel->getList($postData);
+        // print_r($data);exit;
         return json_encode($data);
     }
 

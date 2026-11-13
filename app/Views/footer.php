@@ -1,9 +1,9 @@
 <!-- footer -->
-<div class="footer-class mt-5">
+<div class="footer-class pt-5">
     <div class="container">
         <div class="row">
             <div class="col-6 footer-head">
-                <h4>Custom Company</h4>
+                <h4>ABCD HARDWARE</h4>
             </div>
             <div class="col-6">
                 <h5>Address:</h5>

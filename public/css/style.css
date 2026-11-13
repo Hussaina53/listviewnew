@@ -30,7 +30,8 @@
 }
 
 .footer-class{
-    background:#E6E6E6;
+    /* background:#E6E6E6; */
+    background: linear-gradient(to right,#993333,#99ccff);
     padding:30px;
 }
 
@@ -119,8 +120,60 @@ a.page-link.active,#pagination .old-pag nav ul li.active{
     justify-items: center;
 }
 
-header{
-    background-color: #E6E6E6;
+
+.header-container{
+    /* min-height:500px; */
+    background: linear-gradient(to right,#993333,#99ccff);
+    display: flex;
+    justify-content: space-between;
+    /* align-items: start; */
+    align-items: center;
+}
+
+.header-h2{
+    width: 50%;
+    padding-left: 110px;
+}
+
+.header-h2 .row .col-6 h2{
+    font-style: italic;
+    font-size: 65px;
+}
+
+.bg-image1{
+    min-height: 400px;
+    background: url('../uploads/images/Hardware-Tools.jpg');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    width: 100%;
+}
+
+.bg-image2{
+    background: url('../uploads/images/arrangement-safety-tool-transparent-background.jpg');
+    min-height: 400px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    width: 100%;
+}
+
+.bg-image3{
+    min-height: 400px;
+    background: url('../uploads/images/safety_tools2.jpg');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    width: 100%;
+}
+
+#bgSlider{
+    min-height: 400px;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    width: 50%;
+    float:right;
 }
 
 #card-id{
@@ -131,15 +184,25 @@ header{
     list-style: none;
 }
 
- /* XX-Large devices (larger desktops, 1400px and up) */
-@media (min-width: 1400px) {
-
+.old-div,.new-div{
+    justify-content: center;
 }
+
+#new-pagination{
+    justify-self: anchor-center;
+}
+
+.section-class{
+    background-color: #F8F8F8;
+}
+
+ /* XX-Large devices (larger desktops, 1400px and up) */
+/* @media (min-width: 1400px) {
+} */
 
  /* X-Large devices (large desktops, 1200px and up) */
-@media (min-width: 1200px) {
-
-}
+/* @media (min-width: 1200px) {
+} */
 
  /* Large devices (desktops, 992px and up) */
 /* @media (min-width: 992px) {
@@ -147,16 +210,33 @@ header{
 } */
 
 /* Medium devices (tablets, 768px and up) */
-/* @media (min-width: 768px) { */
 /* @media (min-width: 576px) and (max-width: 767.98px) {
     .card-main-class{
         width: 50% !important;
     }
 } */
 
- /* Small devices (landscape phones, 576px and up) */
-/* @media (min-width: 300px) and (max-width: 768px){
+ /* Small devices (landscape phones, 960px and less) */
+@media(max-width:960px){
     .old-div .card-main-class{
         width: 50% !important;
     }
-} */
+    .header-h2{
+        padding-left: 20px !important;
+    }
+}
+/* small phones */
+@media (max-width: 768px) {
+    .old-div .card-main-class{
+        width: 100% !important;
+    }
+    .header-h2{
+        padding-left: 0px !important;
+    }
+    #bgSlider {
+        width: 100%;
+    }
+    .header-container{
+        display: block;
+    }
+}

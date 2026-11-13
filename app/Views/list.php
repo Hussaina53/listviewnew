@@ -1,6 +1,6 @@
-<section>
+<section class="section-class">
     <div class="container">
-        <div class="row mt-5">
+        <div class="row pt-5">
             <div class="col-12 text-end mt-2">
                 <!-- <a class="btn btn-dark" href="<?php echo base_url('home/add');?>"><i class="fa-solid fa-plus" style="color: #ffffff;"></i>Add Item</a>
                 <button class="btn btn-dark" id="import">Import</button>
@@ -9,7 +9,7 @@
         </div>
         <div class="row">
             <div class="col-12">
-                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                <p>ABCD Hardware is specialised to give fine quality and best products for hardware and pvc tools.We supply and consult using of premium quality goods,and our staff is experienced and educated about our goods.We deal with pvc tools,abcd pipes,construction materials and safety items.Any work or queries please reach out to us,We would enjoy working with you!</p>
             </div>
         </div>
         <div class="row">
@@ -63,7 +63,8 @@
                 <?php echo !empty($itemList['pagination'])?$itemList['pagination']:'';?>
             </div>
         </div>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 new-div"></div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 new-div">
+        </div>
         <div id="new-pagination" class="row mt-3"></div>
     </div>
 <!-- Delete Modal style="display:none;"-->
@@ -139,12 +140,6 @@
             ajaxSearch(search,pageNo);
         });
 
-        $(document).on('input','#search-input',function(){//on change and input both events
-            var search=$(this).val();
-            var pageNo=1;
-            ajaxSearch(search,pageNo);
-        });
-
         // $(document).on('click', '.delete-icon', function() {
         //     var id = $(this).data('id');// get the ID
         //     $('.delete-input-id').val(id); 
@@ -210,34 +205,6 @@
         //     $('.import-success-msg').hide();
         // });
 
-        function JSPagination(total,page){
-            perPage=10;
-            var correctPages=Math.ceil(total/perPage);alert(correctPages);
-            let newPag = '<div class="col-12 new-pag-class d-flex gap-2"><ul class="pagination">';
-            // var firstPage='';
-            for(i=1;i<=correctPages;i++){
-                if(i!==1 && i!==2 && i!==3){
-                    newPag+='<li><a href="<?php echo base_url().'?page=1'; ?>" aria-label="First">'+
-					'<span aria-hidden="true">First</span></a>'+
-                    '</li>';
-                }
-                var active='';
-                if(page==i){
-                    var active='active';
-                }
-                newPag += '<li><a href="javascript:void(0);" role="button" class="page-link '+active+'" data-page="' + i + '">' + i + '</a></li>';
-                if(correctPages>4 && i>=4){
-                    j=i+1;
-                    newPag+='<li><a href="<?php echo base_url().'?page='; ?>"'+j+' aria-label="Next">'+
-					'<span aria-hidden="true">Next</span></a>'+
-                    '</li>';
-                }
-            }
-            newPag+='</ul></div>';
-            console.log();
-            return newPag;
-        }
-
         function ajaxSearch(search,pageNo){
             $('.old-div').hide();
             $('#pagination').hide();
@@ -245,20 +212,24 @@
             $("#new-pagination").empty();
             if(search!=null || pageNo!=''){
                 var search_url="<?php echo base_url('items/search');?>";
+                var offset=(pageNo-1)*10;//(5-1)*10=40
                 $.ajax({
                     url:search_url,
-                    type:"post",
+                    type:"POST",
                     dataType:"json",
-                    data:{search:search,page:pageNo},
+                    data:{search:search,page:pageNo,offset:offset},
                     success:function(response){
+                        console.log(response);//alert('hey');
                         var edit_url='';
                         var itemId=0;
                         var itemImg="<?php echo base_url('uploads/images/no_image.jpg');?>";
                         result=response.itemList.items;
-                        console.log(typeof(result));
+                        total=response.itemList.total;
+                        var lastPage=Math.ceil(total/10);
+                        // console.log(typeof(result));
                         if(result && Object.keys(result).length>0){
                             result.forEach(function(item){
-                                console.log(item);
+                                // console.log(item);
                                 edit_url="<?php echo base_url('home/edit');?>";
                                 itemId = item.id ? item.id : 0;
                                 itemImg=item.image?item.image:"<?php echo base_url('uploads/images/no_image.jpg');?>";
@@ -270,8 +241,19 @@
                                     '</div></div></div>';
                                 $('.new-div').append(newDiv);
                             });
-                            var newPAg2=JSPagination(response.itemList.total,pageNo);
-                            $('#new-pagination').html(newPAg2);
+                            $('#new-pagination').html(response.itemList.pagination);
+                            $('#new-pagination nav ul li a').addClass('page-link').attr('data-page', function() {
+                                let text=$(this).text().trim();
+                                if (text == 'First') {
+                                    text=1;
+                                }
+                                if (text == 'Last') {
+                                    text=lastPage;
+                                }
+                                return text;
+                            });
+                            //setting a href to '' because we have to send an ajax call whenever click on the page buttons
+                            $('#new-pagination nav ul li a').attr('href', '');
                         }else{
                             var newDiv='<div class="col-12 text-center" style="width: 100%;">No records found.</div>';
                             $('.new-div').append(newDiv);
@@ -281,8 +263,32 @@
             }
         }
 
-        $(document).on('click', '#new-pagination .new-pag-class .page-link', function(e) {
-            let page = $(this).data('page');
+
+        // $(document).on('click', '#new-pagination .new-pag-class', function(e) {
+        //     e.preventDefault();
+        //     let page = $(this).data('page');
+        //     let search = $('#search-input').val();
+        //     ajaxSearch(search,page);
+        // });
+
+        $(document).on('click', '.page-link', function(e) {
+            // alert('hiii,in page link');
+            let currentPage = parseInt($('#new-pagination nav ul li.active').text().trim()) || 1;
+            e.preventDefault();
+            let page=$(this).text();
+            page=page.trim();
+            if (page == 'Previous') {
+                page = currentPage - 1;
+            }
+            if (page == 'Next') {
+                page = currentPage + 1;
+            }
+            if(page=='First'){
+                page= $(this).data('page');
+            }
+            if(page=='Last'){
+                page= $(this).data('page');
+            }
             let search = $('#search-input').val();
             ajaxSearch(search,page);
         });

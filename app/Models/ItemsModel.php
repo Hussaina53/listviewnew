@@ -41,6 +41,9 @@ class ItemsModel extends Model{
     }
 
     public function searchList($postData=''){
+        $perPage=10;
+        // $offset=($postData['page']-1)*$perPage;
+        $offset=$postData['offset']?$postData['offset']:0;
         $result=array();
         $where=array('is_active'=>0);
         $builder=$this->db->table('items')->where($where);
@@ -48,10 +51,20 @@ class ItemsModel extends Model{
             $builder->like('name',$postData);
             $builder->orLike('description', $postData);
         }
-        $query=$builder->get();
+        $total = $builder->countAllResults(false);
+        $query=$builder->limit($perPage, $offset)->orderBy('id','desc')->get();
+        //echo $this->db->getLastQuery();exit;
+        //pagination
+        $pager = \Config\Services::pager();
+        $pagination = $pager->makeLinks($page, $perPage, $total,'default_full');
+        $result['total']=$total;
         if($query->getNumRows()>0){
-            $result=$query->getResultArray();
+            $result['items']=$query->getResultArray();
+            $result['pagination']=$pagination;
         }
+        // if($query->getNumRows()>0){
+        //     $result=$query->getResultArray();
+        // }
         return $result;
     }
 
