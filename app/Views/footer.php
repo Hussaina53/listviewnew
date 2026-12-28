@@ -6,7 +6,7 @@
                 <h4>ABCD HARDWARE</h4>
             </div>
             <div class="col-6">
-                <h5>Address:Ground floor,ABCD Building,Peelamedu,Coimbatore,Chennai,India</h5>
+                <h5>Address:Ground floor,ABCD Building,KG Road,Coimbatore,Chennai,India</h5>
             </div>
         </div>
     </div>
