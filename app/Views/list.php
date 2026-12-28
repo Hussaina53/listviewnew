@@ -315,7 +315,8 @@
                     }
                     $('#viewModal #img-tag').attr('src', image);
                     $('#viewModal .desc').text(response.description);
-                    var price="Rs."+response.price+response.quantity;
+                    // var price="Rs."+response.price+response.quantity;
+                    var price="Rs."+response.price;
                     $('#viewModal .price').text(price);
                     modal.show();
                 }
